@@ -15,6 +15,16 @@
         <h1>Order History</h1>
         <p>{{ orders.length }} {{ orders.length === 1 ? 'order' : 'orders' }}</p>
     </div>
+    <mat-form-field>
+        <mat-label>Date range</mat-label>
+        <mat-select [(value)]="selectedRange">
+            <mat-option value="last 7 days">Last 7 days</mat-option>
+            <mat-option value="last 30 days">Last 30 days</mat-option>
+            <mat-option value="today">Today</mat-option>
+        </mat-select>
+    </mat-form-field>
+
+    <app-orders-chart [dateRange]="selectedRange"></app-orders-chart>
 
     @if (loading) {
     <div class="loading-state">Loading orders...</div>

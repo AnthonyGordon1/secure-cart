@@ -12,6 +12,9 @@ import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { environment } from '../../../env/env';
 import { AuthService } from '../../services/auth';
+import { OrdersChartComponent } from '../../components/orders-chart/orders-chart';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-orders',
@@ -22,7 +25,10 @@ import { AuthService } from '../../services/auth';
     MatButtonModule,
     MatIconModule,
     MatCardModule,
-    MatChipsModule
+    MatChipsModule,
+    MatSelectModule,
+    MatFormFieldModule,
+    OrdersChartComponent
   ],
   templateUrl: './orders.html',
   styleUrls: ['./orders.scss']
@@ -32,6 +38,7 @@ export class OrdersComponent implements OnInit {
   orders: any[] = [];
   loading = true;
   error = '';
+  selectedRange = '7';
 
   constructor(
     private http: HttpClient,
