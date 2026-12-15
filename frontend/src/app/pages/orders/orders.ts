@@ -38,7 +38,7 @@ export class OrdersComponent implements OnInit {
   orders: any[] = [];
   loading = true;
   error = '';
-  selectedRange = '7';
+  selectedRange = 'last 7 days';
 
   constructor(
     private http: HttpClient,

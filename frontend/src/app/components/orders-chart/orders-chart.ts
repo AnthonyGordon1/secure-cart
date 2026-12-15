@@ -26,10 +26,10 @@ import { environment } from '../../../env/env';
   `
 })
 export class OrdersChartComponent implements OnInit, OnChanges, AfterViewInit {
-  @Input() dateRange = '7';
+  @Input() dateRange = 'last 7 days';
   @ViewChild('chartCanvas') canvas!: ElementRef<HTMLCanvasElement>;
 
-  title = '';
+  title = 'This is the Title';
   orders: any[] = [];
   private sub?: Subscription;
 
